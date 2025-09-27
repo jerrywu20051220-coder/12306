@@ -99,7 +99,7 @@ public class TrainStationRemainingTicketJobHandler extends AbstractTrainStationJ
                     }
                 }
                 StringRedisTemplate stringRedisTemplate = (StringRedisTemplate) distributedCache.getInstance();
-                String buildCacheKey = TRAIN_STATION_REMAINING_TICKET + StrUtil.join("_", each.getId(), item.getDeparture(), item.getArrival());
+                String buildCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, each.getId(), item.getDeparture(), item.getArrival());
                 stringRedisTemplate.opsForHash().putAll(buildCacheKey, trainStationRemainingTicket);
                 stringRedisTemplate.expire(buildCacheKey, ADVANCE_TICKET_DAY, TimeUnit.DAYS);
             }

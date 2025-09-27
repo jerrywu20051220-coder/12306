@@ -67,7 +67,8 @@ public class SeatMarginCacheLoader {
         lock.lock();
         try {
             StringRedisTemplate stringRedisTemplate = (StringRedisTemplate) distributedCache.getInstance();
-            Object quantityObj = stringRedisTemplate.opsForHash().get(TRAIN_STATION_REMAINING_TICKET + keySuffix, seatType);
+            String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, departure, arrival);
+            Object quantityObj = stringRedisTemplate.opsForHash().get(remainingTicketCacheKey, seatType);
             if (CacheUtil.isNullOrBlank(quantityObj)) {
                 TrainDO trainDO = distributedCache.safeGet(
                         TRAIN_INFO + trainId,
@@ -86,8 +87,8 @@ public class SeatMarginCacheLoader {
                                 trainStationRemainingTicket.put("0", selectSeatMargin(trainId, 0, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("1", selectSeatMargin(trainId, 1, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("2", selectSeatMargin(trainId, 2, each.getStartStation(), each.getEndStation()));
-                                String actualKeySuffix = CacheUtil.buildKey(trainId, each.getStartStation(), each.getEndStation());
-                                trainStationRemainingTicketMaps.put(TRAIN_STATION_REMAINING_TICKET + actualKeySuffix, trainStationRemainingTicket);
+                                String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
+                                trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
                             }
                         }
                         case 1 -> {
@@ -97,8 +98,8 @@ public class SeatMarginCacheLoader {
                                 trainStationRemainingTicket.put("4", selectSeatMargin(trainId, 4, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("5", selectSeatMargin(trainId, 5, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("13", selectSeatMargin(trainId, 13, each.getStartStation(), each.getEndStation()));
-                                String actualKeySuffix = CacheUtil.buildKey(trainId, each.getStartStation(), each.getEndStation());
-                                trainStationRemainingTicketMaps.put(TRAIN_STATION_REMAINING_TICKET + actualKeySuffix, trainStationRemainingTicket);
+                                String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
+                                trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
                             }
                         }
                         case 2 -> {
@@ -108,8 +109,8 @@ public class SeatMarginCacheLoader {
                                 trainStationRemainingTicket.put("7", selectSeatMargin(trainId, 7, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("8", selectSeatMargin(trainId, 8, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("13", selectSeatMargin(trainId, 13, each.getStartStation(), each.getEndStation()));
-                                String actualKeySuffix = CacheUtil.buildKey(trainId, each.getStartStation(), each.getEndStation());
-                                trainStationRemainingTicketMaps.put(TRAIN_STATION_REMAINING_TICKET + actualKeySuffix, trainStationRemainingTicket);
+                                String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
+                                trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
                             }
                         }
                     }
@@ -117,7 +118,8 @@ public class SeatMarginCacheLoader {
                     Map<String, String> trainStationRemainingTicket = new LinkedHashMap<>();
                     VehicleTypeEnum.findSeatTypesByCode(trainDO.getTrainType())
                             .forEach(each -> trainStationRemainingTicket.put(String.valueOf(each), "0"));
-                    trainStationRemainingTicketMaps.put(TRAIN_STATION_REMAINING_TICKET + keySuffix, trainStationRemainingTicket);
+                    String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, departure, arrival);
+                    trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
                 }
                 // TODO LUA 脚本执行
                 trainStationRemainingTicketMaps.forEach((cacheKey, cacheMap) -> stringRedisTemplate.opsForHash().putAll(cacheKey, cacheMap));
@@ -125,7 +127,8 @@ public class SeatMarginCacheLoader {
         } finally {
             lock.unlock();
         }
-        return Optional.ofNullable(trainStationRemainingTicketMaps.get(TRAIN_STATION_REMAINING_TICKET + keySuffix))
+        String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, departure, arrival);
+        return Optional.ofNullable(trainStationRemainingTicketMaps.get(remainingTicketCacheKey))
                 .orElse(new LinkedHashMap<>());
     }
 

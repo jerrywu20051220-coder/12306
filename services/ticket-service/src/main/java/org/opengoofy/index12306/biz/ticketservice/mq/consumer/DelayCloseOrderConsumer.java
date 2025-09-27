@@ -114,10 +114,10 @@ public class DelayCloseOrderConsumer implements RocketMQListener<MessageWrapper<
                         .collect(Collectors.groupingBy(TrainPurchaseTicketRespDTO::getSeatType));
                 List<RouteDTO> routeDTOList = trainStationService.listTakeoutTrainStationRoute(trainId, departure, arrival);
                 routeDTOList.forEach(each -> {
-                    String keySuffix = StrUtil.join("_", trainId, each.getStartStation(), each.getEndStation());
+                    String remainingTicketKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
                     seatTypeMap.forEach((seatType, trainPurchaseTicketRespDTOList) -> {
                         stringRedisTemplate.opsForHash()
-                                .increment(TRAIN_STATION_REMAINING_TICKET + keySuffix, String.valueOf(seatType), trainPurchaseTicketRespDTOList.size());
+                                .increment(remainingTicketKey, String.valueOf(seatType), trainPurchaseTicketRespDTOList.size());
                     });
                 });
                 TicketOrderDetailRespDTO ticketOrderDetail = BeanUtil.convert(delayCloseOrderEvent, TicketOrderDetailRespDTO.class);

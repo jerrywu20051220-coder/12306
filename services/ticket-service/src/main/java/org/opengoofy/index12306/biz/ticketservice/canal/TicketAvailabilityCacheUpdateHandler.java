@@ -70,7 +70,9 @@ public class TicketAvailabilityCacheUpdateHandler implements AbstractExecuteStra
             String seatStatus = actualOldData.get("seat_status").toString();
             int increment = Objects.equals(seatStatus, "0") ? -1 : 1;
             String trainId = each.get("train_id").toString();
-            String hashCacheKey = TRAIN_STATION_REMAINING_TICKET + trainId + "_" + each.get("start_station") + "_" + each.get("end_station");
+            String startStation = each.get("start_station").toString();
+            String endStation = each.get("end_station").toString();
+            String hashCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, startStation, endStation);
             Map<Integer, Integer> seatTypeMap = cacheChangeKeyMap.get(hashCacheKey);
             if (CollUtil.isEmpty(seatTypeMap)) {
                 seatTypeMap = new HashMap<>();

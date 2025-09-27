@@ -59,9 +59,9 @@ public final class RedisKeyConstant {
     public static final String REGION_STATION = "index12306-ticket-service:region-station:";
 
     /**
-     * 站点余票查询，Key Prefix + 列车ID_起始站点_终点
+     * 站点余票查询，Key Prefix + 列车ID:起始站点:终点
      */
-    public static final String TRAIN_STATION_REMAINING_TICKET = "index12306-ticket-service:train_station_remaining_ticket:";
+    public static final String TRAIN_STATION_REMAINING_TICKET = "index12306-ticket-service:train_station_remaining_ticket:%s:%s:%s";
 
     /**
      * 列车车厢查询，Key Prefix + 列车ID

@@ -65,8 +65,8 @@ public class TempSeatController {
         List<TrainStationRelationDO> trainStationRelationDOList = trainStationRelationMapper.selectList(Wrappers.lambdaQuery(TrainStationRelationDO.class)
                 .eq(TrainStationRelationDO::getTrainId, trainId));
         for (TrainStationRelationDO each : trainStationRelationDOList) {
-            String keySuffix = StrUtil.join("_", each.getTrainId(), each.getDeparture(), each.getArrival());
-            stringRedisTemplate.delete(TRAIN_STATION_REMAINING_TICKET + keySuffix);
+            String remainingTicketKey = String.format(TRAIN_STATION_REMAINING_TICKET, each.getTrainId(), each.getDeparture(), each.getArrival());
+            stringRedisTemplate.delete(remainingTicketKey);
         }
         stringRedisTemplate.delete(TICKET_AVAILABILITY_TOKEN_BUCKET + trainId);
         return Results.success();
