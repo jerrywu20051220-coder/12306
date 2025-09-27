@@ -87,8 +87,8 @@ public class SeatMarginCacheLoader {
                                 trainStationRemainingTicket.put("0", selectSeatMargin(trainId, 0, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("1", selectSeatMargin(trainId, 1, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("2", selectSeatMargin(trainId, 2, each.getStartStation(), each.getEndStation()));
-                                String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
-                                trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
+                                String actualRemainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
+                                trainStationRemainingTicketMaps.put(actualRemainingTicketCacheKey, trainStationRemainingTicket);
                             }
                         }
                         case 1 -> {
@@ -98,8 +98,8 @@ public class SeatMarginCacheLoader {
                                 trainStationRemainingTicket.put("4", selectSeatMargin(trainId, 4, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("5", selectSeatMargin(trainId, 5, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("13", selectSeatMargin(trainId, 13, each.getStartStation(), each.getEndStation()));
-                                String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
-                                trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
+                                String actualRemainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
+                                trainStationRemainingTicketMaps.put(actualRemainingTicketCacheKey, trainStationRemainingTicket);
                             }
                         }
                         case 2 -> {
@@ -109,8 +109,8 @@ public class SeatMarginCacheLoader {
                                 trainStationRemainingTicket.put("7", selectSeatMargin(trainId, 7, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("8", selectSeatMargin(trainId, 8, each.getStartStation(), each.getEndStation()));
                                 trainStationRemainingTicket.put("13", selectSeatMargin(trainId, 13, each.getStartStation(), each.getEndStation()));
-                                String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
-                                trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
+                                String actualRemainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, each.getStartStation(), each.getEndStation());
+                                trainStationRemainingTicketMaps.put(actualRemainingTicketCacheKey, trainStationRemainingTicket);
                             }
                         }
                     }
@@ -118,7 +118,6 @@ public class SeatMarginCacheLoader {
                     Map<String, String> trainStationRemainingTicket = new LinkedHashMap<>();
                     VehicleTypeEnum.findSeatTypesByCode(trainDO.getTrainType())
                             .forEach(each -> trainStationRemainingTicket.put(String.valueOf(each), "0"));
-                    String remainingTicketCacheKey = String.format(TRAIN_STATION_REMAINING_TICKET, trainId, departure, arrival);
                     trainStationRemainingTicketMaps.put(remainingTicketCacheKey, trainStationRemainingTicket);
                 }
                 // TODO LUA 脚本执行

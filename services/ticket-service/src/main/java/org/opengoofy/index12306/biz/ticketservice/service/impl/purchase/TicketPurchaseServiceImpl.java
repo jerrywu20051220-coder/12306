@@ -86,10 +86,10 @@ import static org.opengoofy.index12306.biz.ticketservice.common.constant.RedisKe
 import static org.opengoofy.index12306.biz.ticketservice.common.constant.RedisKeyConstant.LOCK_TOKEN_BUCKET_ISNULL;
 import static org.opengoofy.index12306.biz.ticketservice.common.constant.RedisKeyConstant.TRAIN_INFO;
 
-@Slf4j
-@Service
 import org.springframework.boot.CommandLineRunner;
 
+@Slf4j
+@Service
 @RequiredArgsConstructor
 public class TicketPurchaseServiceImpl extends ServiceImpl<TicketMapper, TicketDO> implements TicketPurchaseService, CommandLineRunner {
 
